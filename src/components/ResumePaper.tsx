@@ -1,0 +1,107 @@
+import React from 'react'
+import type { ResumeConfig } from '@/types/resume'
+import './ResumePaper.css'
+
+interface ResumePaperProps {
+  config: ResumeConfig
+}
+
+function ResumePaperInner({ config }: ResumePaperProps, ref: React.Ref<HTMLDivElement>) {
+  return (
+    <div ref={ref} className="resume-paper">
+      <header className="resume-header">
+        <h1 className="resume-name">{config.name}</h1>
+        <p className="resume-title">{config.title}</p>
+        <div className="resume-contact">
+          {config.contact.map((c, i) =>
+            c.link ? (
+              <a
+                key={i}
+                href={c.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-pill"
+              >
+                {c.value}
+              </a>
+            ) : (
+              <span key={i} className="contact-pill">{c.value}</span>
+            )
+          )}
+        </div>
+      </header>
+
+      <section className="resume-section">
+        <h2 className="section-title section-title-with-dot">教育背景</h2>
+        {config.education.map((edu, i) => (
+          <div key={i} className="education-line">
+            <span className="education-period">{edu.period}</span>
+            <span className="education-school">{edu.school}</span>
+            <span className="education-degree">{edu.degree}</span>
+            {edu.description && <span className="education-desc">{edu.description}</span>}
+          </div>
+        ))}
+      </section>
+
+      {config.projects && config.projects.length > 0 && (
+        <section className="resume-section">
+          <h2 className="section-title section-title-with-dot">项目经验</h2>
+          <div className="project-list">
+            {config.projects.map((proj, i) => (
+              <div key={i} className="project-item">
+                <div className="project-title-row">
+                  <span className="project-title">{proj.title}</span>
+                  <span className="project-techs">
+                    {proj.technologies.map((t, j) => (
+                      <span key={j} className="project-tech-tag">{t}</span>
+                    ))}
+                  </span>
+                </div>
+                <p className="project-subtitle">{proj.subtitle}</p>
+                {proj.description && (
+                  <p className="project-description">{proj.description}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="resume-section">
+        <h2 className="section-title section-title-with-dot">工作经历</h2>
+        {config.experience.map((exp, i) => (
+          <div key={i} className="block-item">
+            <div className="block-head experience-head">
+              <span className="block-meta">{exp.company}</span>
+              <span className="block-period">{exp.period}</span>
+            </div>
+            {exp.location && <div className="block-location">{exp.location}</div>}
+            <ul className="block-list">
+              {exp.points.map((p, j) => (
+                <li key={j}>{p}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <section className="resume-section">
+        <h2 className="section-title section-title-with-dot">职业技能</h2>
+        <div className="skills-wrap">
+          {config.skills.flatMap((group) => group.items).map((item, j) => (
+            <span key={j} className="skill-tag">{item}</span>
+          ))}
+        </div>
+      </section>
+
+      {config.customSections?.map((sec, i) => (
+        <section key={i} className="resume-section">
+          <h2 className="section-title section-title-with-dot">{sec.title}</h2>
+          <p className="section-summary">{sec.content}</p>
+        </section>
+      ))}
+    </div>
+  )
+}
+
+export const ResumePaper = React.forwardRef(ResumePaperInner)

@@ -1,0 +1,47 @@
+.app-layout {
+  min-height: 100vh;
+  background: #f1f5f9;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.app-brand {
+  font-size: 18px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.app-content {
+  padding: 24px;
+  overflow-x: auto;
+}
+
+.paper-wrap {
+  padding: 24px 0;
+  min-height: 100%;
+}
+
+.editor-card .ant-card-head {
+  font-weight: 600;
+}
+
+.editor-card .ant-collapse-header {
+  font-weight: 500;
+}
+
+@media print {
+  .app-header,
+  .paper-wrap {
+    padding: 0;
+  }
+  .app-content {
+    padding: 0;
+  }
+}

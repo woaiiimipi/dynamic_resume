@@ -31,6 +31,12 @@ export interface SkillGroup {
   items: string[]
 }
 
+export interface PersonalProjectItem {
+  name: string
+  description: string
+  url: string
+}
+
 export interface ResumeConfig {
   name: string
   title: string
@@ -38,6 +44,7 @@ export interface ResumeConfig {
   contact: ContactItem[]
   experience: ExperienceItem[]
   projects?: ProjectItem[]
+  personalProjects?: PersonalProjectItem[]
   education: EducationItem[]
   skills: SkillGroup[]
   customSections?: { title: string; content: string }[]

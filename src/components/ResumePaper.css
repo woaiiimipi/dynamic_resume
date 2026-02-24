@@ -92,6 +92,17 @@
   background: #80cbc4;
 }
 
+.section-title-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-icon {
+  font-size: 14px;
+  color: #26a69a;
+}
+
 .section-summary {
   margin: 0;
   color: #546e7a;
@@ -252,6 +263,41 @@
   color: #546e7a;
   line-height: 1.45;
   white-space: pre-line;
+}
+
+/* 个人项目：项目名 简介 链接 */
+.personal-projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.personal-project-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  font-size: 10pt;
+  justify-content: space-between;
+}
+
+.personal-project-name {
+  font-weight: 600;
+  color: #263238;
+}
+
+.personal-project-desc {
+  color: #546e7a;
+}
+
+.personal-project-link {
+  font-size: 10pt;
+  color: #00695c;
+  text-decoration: none;
+}
+
+.personal-project-link:hover {
+  text-decoration: underline;
 }
 
 /* 职业技能 – teal capsule, no border */

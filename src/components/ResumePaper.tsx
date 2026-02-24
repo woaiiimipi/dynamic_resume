@@ -1,4 +1,12 @@
 import React from 'react'
+import {
+  BookOutlined,
+  ProjectOutlined,
+  SolutionOutlined,
+  CodeOutlined,
+  LinkOutlined,
+  FileTextOutlined,
+} from '@ant-design/icons'
 import type { ResumeConfig } from '@/types/resume'
 import './ResumePaper.css'
 
@@ -32,7 +40,10 @@ function ResumePaperInner({ config }: ResumePaperProps, ref: React.Ref<HTMLDivEl
       </header>
 
       <section className="resume-section">
-        <h2 className="section-title section-title-with-dot">教育背景</h2>
+        <h2 className="section-title section-title-with-icon">
+          <BookOutlined className="section-icon" />
+          教育背景
+        </h2>
         {config.education.map((edu, i) => (
           <div key={i} className="education-line">
             <span className="education-period">{edu.period}</span>
@@ -45,7 +56,10 @@ function ResumePaperInner({ config }: ResumePaperProps, ref: React.Ref<HTMLDivEl
 
       {config.projects && config.projects.length > 0 && (
         <section className="resume-section">
-          <h2 className="section-title section-title-with-dot">项目经验</h2>
+          <h2 className="section-title section-title-with-icon">
+          <ProjectOutlined className="section-icon" />
+          项目经验
+        </h2>
           <div className="project-list">
             {config.projects.map((proj, i) => (
               <div key={i} className="project-item">
@@ -68,7 +82,10 @@ function ResumePaperInner({ config }: ResumePaperProps, ref: React.Ref<HTMLDivEl
       )}
 
       <section className="resume-section">
-        <h2 className="section-title section-title-with-dot">工作经历</h2>
+        <h2 className="section-title section-title-with-icon">
+          <SolutionOutlined className="section-icon" />
+          工作经历
+        </h2>
         {config.experience.map((exp, i) => (
           <div key={i} className="block-item">
             <div className="block-head experience-head">
@@ -85,8 +102,12 @@ function ResumePaperInner({ config }: ResumePaperProps, ref: React.Ref<HTMLDivEl
         ))}
       </section>
 
+
       <section className="resume-section">
-        <h2 className="section-title section-title-with-dot">职业技能</h2>
+        <h2 className="section-title section-title-with-icon">
+          <CodeOutlined className="section-icon" />
+          职业技能
+        </h2>
         <div className="skills-wrap">
           {config.skills.flatMap((group) => group.items).map((item, j) => (
             <span key={j} className="skill-tag">{item}</span>
@@ -94,9 +115,39 @@ function ResumePaperInner({ config }: ResumePaperProps, ref: React.Ref<HTMLDivEl
         </div>
       </section>
 
+      {config.personalProjects && config.personalProjects.length > 0 && (
+        <section className="resume-section">
+          <h2 className="section-title section-title-with-icon">
+          <LinkOutlined className="section-icon" />
+          个人项目
+        </h2>
+          <div className="personal-projects-list">
+            {config.personalProjects.map((item, i) => (
+              <div key={i} className="personal-project-item">
+                <span className="personal-project-name">{item.name}</span>
+                {item.description && (
+                  <span className="personal-project-desc">{item.description}</span>
+                )}
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="personal-project-link"
+                >
+                  {item.url}
+                </a>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {config.customSections?.map((sec, i) => (
         <section key={i} className="resume-section">
-          <h2 className="section-title section-title-with-dot">{sec.title}</h2>
+          <h2 className="section-title section-title-with-icon">
+          <FileTextOutlined className="section-icon" />
+          {sec.title}
+        </h2>
           <p className="section-summary">{sec.content}</p>
         </section>
       ))}

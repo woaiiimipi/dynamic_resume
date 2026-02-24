@@ -31,7 +31,7 @@ export function ResumeEditor({ config, onChange }: ResumeEditorProps) {
         </div>
       </Space>
       <Collapse
-          defaultActiveKey={['contact', 'experience', 'projects', 'education', 'skills']}
+          defaultActiveKey={['contact', 'experience', 'projects', 'personalProjects', 'education', 'skills']}
           items={[
             {
               key: 'contact',
@@ -338,6 +338,75 @@ export function ResumeEditor({ config, onChange }: ResumeEditorProps) {
                     }
                   >
                     添加教育
+                  </Button>
+                </Space>
+              ),
+            },
+            {
+              key: 'personalProjects',
+              label: '个人项目',
+              children: (
+                <Space direction="vertical" style={{ width: '100%' }}>
+                  {(config.personalProjects ?? []).map((_, i) => (
+                    <Card key={i} size="small" title={`项目 ${i + 1}`}>
+                      <Space direction="vertical" style={{ width: '100%' }}>
+                        <Input
+                          placeholder="项目名"
+                          value={config.personalProjects![i].name}
+                          onChange={(e) => {
+                            const pp = [...(config.personalProjects ?? [])]
+                            pp[i] = { ...pp[i], name: e.target.value }
+                            onChange({ ...config, personalProjects: pp })
+                          }}
+                        />
+                        <Input
+                          placeholder="简介"
+                          value={config.personalProjects![i].description ?? ''}
+                          onChange={(e) => {
+                            const pp = [...(config.personalProjects ?? [])]
+                            pp[i] = { ...pp[i], description: e.target.value }
+                            onChange({ ...config, personalProjects: pp })
+                          }}
+                        />
+                        <Input
+                          placeholder="链接 URL"
+                          value={config.personalProjects![i].url}
+                          onChange={(e) => {
+                            const pp = [...(config.personalProjects ?? [])]
+                            pp[i] = { ...pp[i], url: e.target.value }
+                            onChange({ ...config, personalProjects: pp })
+                          }}
+                        />
+                        <Button
+                          danger
+                          size="small"
+                          icon={<DeleteOutlined />}
+                          onClick={() =>
+                            onChange({
+                              ...config,
+                              personalProjects: (config.personalProjects ?? []).filter((_, j) => j !== i),
+                            })
+                          }
+                        >
+                          删除
+                        </Button>
+                      </Space>
+                    </Card>
+                  ))}
+                  <Button
+                    type="dashed"
+                    icon={<PlusOutlined />}
+                    onClick={() =>
+                      onChange({
+                        ...config,
+                        personalProjects: [
+                          ...(config.personalProjects ?? []),
+                          { name: '', description: '', url: '' },
+                        ],
+                      })
+                    }
+                  >
+                    添加项目
                   </Button>
                 </Space>
               ),

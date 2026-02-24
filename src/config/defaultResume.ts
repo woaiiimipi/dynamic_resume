@@ -9,6 +9,10 @@ export const defaultResume: ResumeConfig = {
     { label: 'Location', value: '西安市雁塔区' },
     { label: 'Experience', value: '5 年前端工作经验' },
   ],
+  personalProjects: [
+    { name: 'dynamic_resume', description: '配置化简历模板，可编辑导出 PDF', url: 'https://github.com/woaiiimipi/dynamic_resume' },
+    { name: 'dynamic_form', description: '动态表单', url: 'https://github.com/woaiiimipi/dynamic_form.git' },
+  ],
   experience: [
     { title: 'Web 前端开发工程师', company: '西安汉沣精密机械有限公司', period: '2025.03 - 至今', points: [] },
     { title: 'Web 前端开发工程师', company: '上海微创软件股份有限公司', period: '2023.07 - 2024.12', points: [] },

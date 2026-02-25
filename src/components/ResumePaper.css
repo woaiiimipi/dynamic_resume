@@ -1,20 +1,52 @@
 /* Fresh mint palette (薄荷绿). Chinese: 宋体, English: Times New Roman */
+/* A4 pagination: page 1 = header + 教育 + 项目经验, page 2 = 工作经历 + 技能 + 个人项目 */
 .resume-paper {
   width: 210mm;
-  min-height: 297mm;
-  padding: 14mm 15mm;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.resume-page {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 24mm 15mm 14mm;
+  box-sizing: border-box;
   background: #fafbf9;
-  color: #4a5c54;
+  color: #2d3834;
   font-size: 10.5pt;
   line-height: 1.42;
   font-family: "SimSun", 宋体, "Times New Roman", serif;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.resume-page-2 {
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
+}
+
+@media print {
+  .resume-paper {
+    gap: 0;
+  }
+  .resume-page {
+    box-shadow: none;
+    height: auto;
+    min-height: 297mm;
+    overflow: visible;
+    page-break-after: always;
+  }
+  .resume-page-2 {
+    page-break-after: auto;
+  }
 }
 
 .resume-header {
   text-align: center;
-  margin-bottom: 12px;
-  padding: 14px 16px;
+  margin-bottom: 16px;
+  padding: 16px;
   background: #ecf5f2;
   border-radius: 12px;
   border: 1px solid #d4e5df;
@@ -22,7 +54,7 @@
 }
 
 .resume-name {
-  margin: 0 0 2px 0;
+  margin: 0 0 6px 0;
   font-size: 22pt;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -33,7 +65,7 @@
   margin: 0 0 10px 0;
   font-size: 11pt;
   font-weight: 500;
-  color: #5c6b62;
+  color: #3d4842;
 }
 
 .resume-contact {
@@ -48,13 +80,13 @@
   background: #ffffff;
   border-radius: 9999px;
   font-size: 9.5pt;
-  color: #5c6b62;
+  color: #3d4842;
   border: 1px solid #d4e5df;
   box-shadow: 0 1px 2px rgba(74, 92, 84, 0.03);
 }
 
 .resume-contact a.contact-pill {
-  color: #5c6b62;
+  color: #3d4842;
   text-decoration: none;
 }
 
@@ -64,7 +96,7 @@
 }
 
 .resume-section {
-  margin-bottom: 10px;
+  margin-bottom: 16px;
   border: none;
   border-radius: 0;
   padding: 0 0 0 0;
@@ -72,8 +104,8 @@
 }
 
 .resume-section .section-title {
-  margin: 0 0 6px 0;
-  padding-bottom: 6px;
+  margin: 0 0 18px 0;
+  padding-bottom: 12px;
   border-bottom: none;
   font-size: 10.5pt;
   font-weight: 600;
@@ -88,7 +120,7 @@
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 72px;
+  width: 80px;
   height: 2px;
   background: #7ba392;
   border-radius: 1px;
@@ -124,13 +156,13 @@
 
 .section-summary {
   margin: 0;
-  color: #5c6b62;
+  color: #3d4842;
   font-size: 10pt;
 }
 
 .block-item {
   margin-bottom: 6px;
-  padding: 4px 0;
+  padding: 2px 0;
   border-bottom: none;
 }
 
@@ -144,7 +176,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 6px;
-  margin-bottom: 2px;
+  margin-bottom: 0;
 }
 
 .block-title {
@@ -154,38 +186,38 @@
 }
 
 .block-meta {
-  color: #5c6b62;
+  color: #3d4842;
   font-size: 10pt;
 }
 
 .block-period {
   margin-left: auto;
   font-size: 9.5pt;
-  color: #5c6b62;
+  color: #3d4842;
   font-weight: 500;
 }
 
 .block-location {
   font-size: 9pt;
-  color: #6b7c73;
-  margin-bottom: 2px;
+  color: #4d5852;
+  margin-bottom: 0;
 }
 
 .block-list {
-  margin: 3px 0 0 0;
+  margin: 1px 0 0 0;
   padding-left: 16px;
 }
 
 .block-list li {
-  margin-bottom: 1px;
-  color: #5c6b62;
+  margin-bottom: 0;
+  color: #3d4842;
   font-size: 10pt;
 }
 
 .block-desc {
   margin: 2px 0 0 0;
   font-size: 9pt;
-  color: #5c6b62;
+  color: #3d4842;
 }
 
 .education-line {
@@ -193,7 +225,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 6px 10px;
-  margin-bottom: 4px;
+  margin-bottom: 10px;
   font-size: 10pt;
   width: 100%;
   justify-content: space-between;
@@ -204,27 +236,27 @@
 }
 
 .education-period {
-  color: #5c6b62;
+  color: #3d4842;
   font-weight: 500;
 }
 
 .education-school,
 .education-degree,
 .education-desc {
-  color: #5c6b62;
+  color: #3d4842;
 }
 
 .skills-wrap {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 10px;
+  gap: 10px 12px;
 }
 
 /* Project experience – soft mint block */
 .project-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
 .project-item {
@@ -235,6 +267,8 @@
   border-radius: 10px;
   font-family: "Times New Roman", "SimSun", 宋体, serif;
   box-shadow: 0 1px 2px rgba(74, 92, 84, 0.04);
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .project-title-row {
@@ -273,14 +307,14 @@
   margin: 0;
   font-size: 9.5pt;
   font-weight: 600;
-  color: #5c6b62;
+  color: #3d4842;
   line-height: 1.4;
 }
 
 .project-description {
-  margin: 4px 0 0 0;
+  margin: 8px 0 0 0;
   font-size: 9pt;
-  color: #5c6b62;
+  color: #3d4842;
   line-height: 1.45;
   white-space: pre-line;
 }
@@ -289,7 +323,7 @@
 .personal-projects-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
 }
 
 .personal-project-item {
@@ -307,7 +341,7 @@
 }
 
 .personal-project-desc {
-  color: #5c6b62;
+  color: #3d4842;
 }
 
 .personal-project-link {
@@ -325,7 +359,7 @@
 .skill-tag {
   padding: 5px 12px;
   background: #e8f0ed;
-  color: #4a5c54;
+  color: #2d3834;
   border: 1px solid #d4e5df;
   border-radius: 9999px;
   font-size: 9.5pt;

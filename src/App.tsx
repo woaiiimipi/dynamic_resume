@@ -5,7 +5,7 @@ import { ResumePaper } from '@/components/ResumePaper'
 import { ResumeEditor } from '@/components/ResumeEditor'
 import { defaultResume } from '@/config/defaultResume'
 import type { ResumeConfig } from '@/types/resume'
-import { exportResumeToPdf } from '@/utils/exportPdf'
+import { printResume } from '@/utils/printResume'
 import './App.css'
 
 function App() {
@@ -13,9 +13,8 @@ function App() {
   const [editorOpen, setEditorOpen] = useState(false)
   const paperRef = useRef<HTMLDivElement>(null)
 
-  const handleExportPdf = async () => {
-    if (!paperRef.current) return
-    await exportResumeToPdf(paperRef.current, `${config.name.replace(/\s+/g, '_')}_resume.pdf`)
+  const handlePrint = () => {
+    printResume()
   }
 
   return (
@@ -33,9 +32,9 @@ function App() {
           <Button
             type="primary"
             icon={<FilePdfOutlined />}
-            onClick={handleExportPdf}
+            onClick={handlePrint}
           >
-            Export PDF
+            Print
           </Button>
         </Space>
       </Layout.Header>
@@ -47,10 +46,10 @@ function App() {
       <Drawer
         title="Edit resume"
         placement="right"
-        width={400}
+        width={600}
         open={editorOpen}
         onClose={() => setEditorOpen(false)}
-        destroyOnClose={false}
+        destroyOnHidden={false}
       >
         <ResumeEditor config={config} onChange={setConfig} />
       </Drawer>

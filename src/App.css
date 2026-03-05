@@ -39,6 +39,68 @@
   font-weight: 500;
 }
 
+.app-header .ant-btn-default {
+  border-color: var(--resume-accent) !important;
+  color: var(--resume-accent) !important;
+  background-color: transparent !important;
+}
+
+.app-header .ant-btn-default:hover,
+.app-header .ant-btn-default:focus {
+  border-color: var(--resume-accent-strong) !important;
+  color: var(--resume-accent-strong) !important;
+  background-color: color-mix(in srgb, var(--resume-accent) 8%, #ffffff) !important;
+  box-shadow: none !important;
+}
+
+.app-header .ant-btn-primary,
+.ant-drawer .ant-btn-primary {
+  background-color: var(--resume-accent) !important;
+  border-color: var(--resume-accent) !important;
+}
+
+.app-header .ant-btn-primary:hover,
+.app-header .ant-btn-primary:focus,
+.ant-drawer .ant-btn-primary:hover,
+.ant-drawer .ant-btn-primary:focus {
+  background-color: var(--resume-accent-strong) !important;
+  border-color: var(--resume-accent-strong) !important;
+}
+
+.ant-drawer .ant-select-selector:hover,
+.ant-drawer .ant-select-selector:focus,
+.ant-drawer .ant-select-focused .ant-select-selector {
+  border-color: var(--resume-accent) !important;
+  box-shadow: none !important;
+}
+
+.ant-select-dropdown .ant-select-item-option-selected:not(.ant-select-item-option-disabled),
+.ant-select-dropdown .ant-select-item-option-active {
+  background-color: color-mix(in srgb, var(--resume-accent) 8%, #ffffff) !important;
+}
+
+.ant-select-dropdown
+  .ant-select-item-option-selected:not(.ant-select-item-option-disabled)
+  .ant-select-item-option-content {
+  color: var(--resume-accent) !important;
+}
+
+.ant-drawer .ant-input,
+.ant-drawer .ant-input-affix-wrapper,
+.ant-drawer .ant-input-textarea,
+.ant-drawer .ant-input-textarea textarea {
+  border-radius: 6px;
+}
+
+.ant-drawer .ant-input:hover,
+.ant-drawer .ant-input:focus,
+.ant-drawer .ant-input-affix-wrapper:hover,
+.ant-drawer .ant-input-affix-wrapper-focused,
+.ant-drawer .ant-input-textarea textarea:focus {
+  border-color: var(--resume-accent) !important;
+  box-shadow: none !important;
+}
+
 @media print {
   .app-header,
   .ant-drawer,

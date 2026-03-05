@@ -1,5 +1,25 @@
 /* Fresh mint palette (薄荷绿). Chinese: 宋体, English: Times New Roman */
-/* A4 pagination: page 1 = header + 教育 + 项目经验, page 2 = 工作经历 + 技能 + 个人项目 */
+/* A4 pagination: page 1 = header + 教育 + 项目经验 + 工作经历, page 2 = 技能 + 个人项目 + 自定义 */
+
+:root {
+  --resume-bg: #fafbf9;
+  --resume-header-bg: #ecf5f2;
+  --resume-primary-text: #2d3834;
+  --resume-secondary-text: #3d4842;
+  --resume-muted-text: #4d5852;
+  --resume-accent: #7ba392;
+  --resume-accent-strong: #5f8875;
+  --resume-project-bg: #f0f7f4;
+  --resume-project-border: #d8e8e2;
+  --resume-project-accent: #7ba392;
+  --resume-skill-bg: #e8f0ed;
+  --resume-link: #6b9b8a;
+  --resume-link-hover: #5a8a7a;
+  --resume-tech-chip-text: #4a6b5c;
+  --resume-tech-chip-bg: #e0ede8;
+  --resume-tech-chip-border: #c5ddd4;
+}
+
 .resume-paper {
   width: 210mm;
   margin: 0 auto;
@@ -13,8 +33,8 @@
   min-height: 297mm;
   padding: 24mm 15mm 14mm;
   box-sizing: border-box;
-  background: #fafbf9;
-  color: #2d3834;
+  background: var(--resume-bg);
+  color: var(--resume-primary-text);
   font-size: 10.5pt;
   line-height: 1.42;
   font-family: "SimSun", 宋体, "Times New Roman", serif;
@@ -46,7 +66,7 @@
   text-align: center;
   margin-bottom: 16px;
   padding: 16px;
-  background: #ecf5f2;
+  background: var(--resume-header-bg);
   border-radius: 12px;
   border: 1px solid #d4e5df;
   box-shadow: 0 1px 2px rgba(74, 92, 84, 0.04);
@@ -121,7 +141,7 @@
   bottom: 0;
   width: 80px;
   height: 2px;
-  background: #7ba392;
+  background: var(--resume-accent);
   border-radius: 1px;
 }
 
@@ -150,7 +170,7 @@
 
 .section-icon {
   font-size: 14px;
-  color: #7ba392;
+  color: var(--resume-accent);
 }
 
 .section-summary {
@@ -260,9 +280,9 @@
 
 .project-item {
   padding: 10px 12px 10px 11px;
-  background: #f0f7f4;
-  border: 1px solid #d8e8e2;
-  border-left: 3px solid #7ba392;
+  background: var(--resume-project-bg);
+  border: 1px solid var(--resume-project-border);
+  border-left: 3px solid var(--resume-project-accent);
   border-radius: 10px;
   font-family: "Times New Roman", "SimSun", 宋体, serif;
   box-shadow: 0 1px 2px rgba(74, 92, 84, 0.04);
@@ -296,9 +316,9 @@
   padding: 2px 8px;
   font-size: 9pt;
   font-weight: 600;
-  color: #4a6b5c;
-  background: #e0ede8;
-  border: 1px solid #c5ddd4;
+  color: var(--resume-tech-chip-text);
+  background: var(--resume-tech-chip-bg);
+  border: 1px solid var(--resume-tech-chip-border);
   border-radius: 9999px;
 }
 
@@ -345,20 +365,20 @@
 
 .personal-project-link {
   font-size: 10pt;
-  color: #6b9b8a;
+  color: var(--resume-link);
   text-decoration: none;
 }
 
 .personal-project-link:hover {
   text-decoration: underline;
-  color: #5a8a7a;
+  color: var(--resume-link-hover);
 }
 
 /* Skills – soft sage */
 .skill-tag {
   padding: 5px 12px;
-  background: #e8f0ed;
-  color: #2d3834;
+  background: var(--resume-skill-bg);
+  color: var(--resume-primary-text);
   border: 1px solid #d4e5df;
   border-radius: 9999px;
   font-size: 9.5pt;

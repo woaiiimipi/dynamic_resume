@@ -10,7 +10,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
       theme={{
         token: {
           fontFamily: "'DM Sans', -apple-system, sans-serif",
-          colorPrimary: '#00897b',
+          // colorPrimary: '#00897b',
           borderRadius: 8,
         },
       }}

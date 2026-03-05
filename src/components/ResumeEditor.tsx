@@ -12,7 +12,7 @@ interface ResumeEditorProps {
 export function ResumeEditor({ config, onChange }: ResumeEditorProps) {
   return (
     <Card title="编辑简历" className="editor-card">
-      <Space direction="vertical" style={{ width: '100%' }} size="middle">
+      <Space direction="vertical" style={{ width: '100%', marginBottom: 18}} size="middle">
         <div>
           <label style={{ display: 'block', marginBottom: 4, fontWeight: 500 }}>姓名</label>
           <Input

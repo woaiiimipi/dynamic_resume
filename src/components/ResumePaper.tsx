@@ -82,10 +82,7 @@ function ResumePaperInner({ config }: ResumePaperProps, ref: React.Ref<HTMLDivEl
             </div>
           </section>
         )}
-      </div>
 
-      {/* Page 2: 工作经历, 职业技能, 个人项目, custom */}
-      <div className="resume-page resume-page-2">
         <section className="resume-section">
           <h2 className="section-title section-title-with-icon">
             <SolutionOutlined className="section-icon" />
@@ -106,6 +103,10 @@ function ResumePaperInner({ config }: ResumePaperProps, ref: React.Ref<HTMLDivEl
             </div>
           ))}
         </section>
+      </div>
+
+      {/* Page 2: 职业技能, 个人项目, custom */}
+      <div className="resume-page resume-page-2">
 
         <section className="resume-section">
           <h2 className="section-title section-title-with-icon">

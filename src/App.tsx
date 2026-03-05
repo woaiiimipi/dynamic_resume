@@ -3,13 +3,13 @@ import { Button, Layout, Drawer, Space } from 'antd'
 import { EditOutlined, FilePdfOutlined } from '@ant-design/icons'
 import { ResumePaper } from '@/components/ResumePaper'
 import { ResumeEditor } from '@/components/ResumeEditor'
-import { defaultResume } from '@/config/defaultResume'
 import type { ResumeConfig } from '@/types/resume'
 import { printResume } from '@/utils/printResume'
 import './App.css'
+import { mockResume } from './config/mockResume'
 
 function App() {
-  const [config, setConfig] = useState<ResumeConfig>(defaultResume)
+  const [config, setConfig] = useState<ResumeConfig>(mockResume)
   const [editorOpen, setEditorOpen] = useState(false)
   const paperRef = useRef<HTMLDivElement>(null)
 

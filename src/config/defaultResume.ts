@@ -15,9 +15,8 @@ export const defaultResume: ResumeConfig = {
   ],
   experience: [
     { title: 'Web 前端开发工程师', company: '西安汉沣精密机械有限公司', period: '2025.03 - 至今', points: [] },
-    { title: 'Web 前端开发工程师', company: '上海微创软件股份有限公司', period: '2023.07 - 2024.12', points: [] },
-    { title: 'Web 前端开发工程师', company: '西安卓派信息科技有限公司', period: '2022.06 - 2023.03', points: [] },
-    { title: 'Web 前端开发工程师', company: '西安缔梵思信息科技有限公司', period: '2021.06 - 2022.03', points: [] },
+    { title: 'Web 前端开发工程师', company: '上海微创软件股份有限公司', period: '2023.06 - 2025.01', points: [] },
+    { title: 'Web 前端开发工程师', company: '西安卓派信息科技有限公司', period: '2021.06 - 2023.03', points: [] },
   ],
   projects: [
     {
@@ -47,13 +46,6 @@ export const defaultResume: ResumeConfig = {
       subtitle: '物流团队系统管理',
       description:
         '负责维护公司认证信息，公司设备及人员信息、公司信息登记等模块，使用 redux 重构组件间复杂的公共状态，统一表单校验规则等。',
-    },
-    {
-      title: '军民融合前后台',
-      technologies: ['Sass', 'Echarts', 'Macaw(基于 JQuery 的自研技术栈)'],
-      subtitle: '记录统计各种专利信息的系统',
-      description:
-        '负责首页、用户信息、批量检索等模块的开发；后台管理系统中负责申请人信息登记等；GIS 平台负责地图拉框统计后申请人信息汇总弹窗等，包括 echarts 绘制及列表操作。',
     },
   ],
   education: [

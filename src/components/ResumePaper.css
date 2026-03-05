@@ -36,10 +36,9 @@
     height: auto;
     min-height: 297mm;
     overflow: visible;
-    page-break-after: always;
   }
   .resume-page-2 {
-    page-break-after: auto;
+    page-break-before: always;
   }
 }
 
